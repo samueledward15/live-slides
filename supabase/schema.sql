@@ -45,6 +45,9 @@ drop policy if exists "read mod"       on public.mod;
 create policy "read sessions"  on public.sessions  for select using (true);
 create policy "read responses" on public.responses for select using (true);
 create policy "read mod"       on public.mod       for select using (true);
+-- new projects do not grant table access to the browser roles by default
+grant usage on schema public to anon, authenticated;
+grant select on public.sessions, public.responses, public.mod to anon, authenticated;
 
 -- Replica identity full so realtime DELETE events carry slide_id
 alter table public.responses replica identity full;

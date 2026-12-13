@@ -1,8 +1,8 @@
 // ===== Live Slides engine (shared by screen / join / control) =====
 // Config: Supabase public (publishable) key is safe in the browser; the presenter key is never stored in code.
 const LS = (() => {
-  const SUPABASE_URL = "https://oudxxticgahmdibpshul.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_Cr_M2lVdm3juxonOEea6Eg_kkJnwwVi";
+  const SUPABASE_URL = "https://pzkmeypinqrslytmdlib.supabase.co";  // moved Dec 2026 (old project oudxxticgahmdibpshul is paused)
+  const SUPABASE_KEY = "sb_publishable_oKBjkb2yq_hGnRBQ_wRjSw_9rQNUUlW";
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const params = new URLSearchParams(location.search);
