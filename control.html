@@ -23,7 +23,9 @@
     <button class="btn small" id="reset" hidden>صفّر نتايج التصويت ده</button>
     <button class="btn small" id="pins" hidden>إخفاء الأرقام</button>
     <a class="btn small" id="openScreen" target="_blank">افتح الشاشة</a>
+    <button class="btn small" id="laserBtn">🔴 ليزر</button>
   </div>
+  <div class="lpad" id="lpad" hidden><i id="lpdot"></i></div>
   <div class="err" id="err"></div>
   <div class="modp" id="modp" hidden></div>
   <div class="list" id="list"></div>
@@ -130,6 +132,21 @@ async function go(i) {
     $("err").textContent = bad ? "ما اتصفّرش: " + (bad.error.message || "مشكلة في النت") : "";
     if (!bad) { $("reset").textContent = "✓ اتصفّر"; setTimeout(render, 1500); }
   };
+  // laser: the pad stands for the screen (16:9); finger position is broadcast ~30 times a second
+  const ch = await LS.laser(); let live = false, last = 0;
+  if (ch) ch.subscribe((st) => { live = st === "SUBSCRIBED"; });
+  const pad = $("lpad"), pdot = $("lpdot");
+  $("laserBtn").onclick = () => { pad.hidden = !pad.hidden; $("laserBtn").classList.toggle("laser-on", !pad.hidden);
+    if (pad.hidden && live) ch.send({ type: "broadcast", event: "p", payload: { off: true } }); };
+  const move = (e) => {
+    const r = pad.getBoundingClientRect(), x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    pdot.style.left = x * 100 + "%"; pdot.style.top = y * 100 + "%"; pad.classList.add("on");
+    const now = performance.now(); if (live && now - last > 33) { last = now; ch.send({ type: "broadcast", event: "p", payload: { x, y } }); }
+  };
+  pad.addEventListener("pointerdown", (e) => { pad.setPointerCapture(e.pointerId); move(e); });
+  pad.addEventListener("pointermove", (e) => { if (e.buttons || e.pointerType === "touch") move(e); });
+  const up = () => { pad.classList.remove("on"); if (live) ch.send({ type: "broadcast", event: "p", payload: { off: true } }); };
+  pad.addEventListener("pointerup", up); pad.addEventListener("pointercancel", up);
   // deck-wide pins toggle
   let pinsOn = await LS.getPins();
   const pinsLabel = () => ($("pins").textContent = pinsOn ? "إخفاء الأرقام من الصور" : "إظهار الأرقام على الصور");

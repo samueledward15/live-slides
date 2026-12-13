@@ -11,7 +11,7 @@
 <script src="/assets/engine.js"></script>
 </head>
 <body>
-<div class="stage-wrap"><div class="stage" id="stage"><div class="frame"></div><div id="root"></div><div class="talk-timer" id="tt" hidden><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle id="ttArc" cx="18" cy="18" r="15.5"/></svg><b id="ttTxt"></b></div></div></div>
+<div class="stage-wrap"><div class="stage" id="stage"><div class="frame"></div><div id="root"></div><div class="laser" id="laser"></div><div class="talk-timer" id="tt" hidden><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle id="ttArc" cx="18" cy="18" r="15.5"/></svg><b id="ttTxt"></b></div></div></div>
 <div class="hint" id="hint"></div>
 <script>
 // ===== Projector screen: follows the session; with ?k= it can also be driven by keyboard =====
@@ -34,6 +34,17 @@ const UL = (items, cls = "") => items && items.length ? `<ul class="lst ${cls}">
 const CITE = (s) => s.cite ? `<div class="cite">${s.cite}</div>` : "";
 const IMG = (src, cls, s = {}, extra = "") => src ? `<img class="ph ${cls}" src="${src}" alt="${LS.esc(s.alt || "")}"${s.pos ? ` style="object-position:${s.pos}${extra}"` : (extra ? ` style="${extra.slice(1)}"` : "")}>` : "";
 const HEAD = (s) => `${K(s)}<div class="title">${s.title}</div>${s.sub ? `<div class="sub">${s.sub}</div>` : ""}<div class="rule"></div>`;
+
+// The five staff shapes (shepherd crook, Moses' rod, the book instead of a staff, the monk's T-crutch, the bishop's serpent crozier)
+const SHAPES = [
+  ["الراعي", '<path d="M30 156V44C30 18 54 12 55 32C56 44 44 46 41 38"/>'],
+  ["موسى", '<path d="M30 156V10"/><circle cx="30" cy="10" r="4"/>'],
+  ["الملك", '<rect x="12" y="56" width="36" height="48" rx="3"/><path d="M30 66V94M21 76H39"/>'],
+  ["الراهب", '<path d="M30 156V24M10 24H50"/><path d="M10 24C4 24 4 32 10 32M50 24C56 24 56 32 50 32"/>'],
+  ["الأسقف", '<path d="M30 156V40"/><path d="M30 40C18 42 8 34 12 24C14 18 22 18 22 26M30 40C42 42 52 34 48 24C46 18 38 18 38 26"/><path d="M30 34V8M23 16H37"/>'],
+];
+const STRIP = (on, big) => `<div class="strip${big ? " big" : ""}">${SHAPES.map(([lb, d], i) => `<div class="sh${on === -1 || on === i ? " on" : ""}" style="--i:${i}">
+    <svg viewBox="0 0 60 160">${d}</svg><span>${lb}</span></div>`).join("")}</div>`;
 
 const R = {
   // Cover: header line, animated logo, title, author, photo rising from the bottom edge
@@ -122,7 +133,7 @@ const R = {
   qa: (s) => `<div class="miniqr" id="miniqr"></div>${K(s.kicker ? s : { kicker: "أسئلتكم" })}<div class="q">${s.title || "اسأل من موبايلك"}</div>
               <div class="qa" id="qa"></div><div class="total" id="tot"></div>`,
   // poll: optional s.answer (index) + s.answerText, shown when the remote presses "اكشف الإجابة"
-  poll: (s) => `<div class="miniqr" id="miniqr"></div>${K(s.kicker ? s : { kicker: "تصويت" })}<div class="q">${s.question}</div>
+  poll: (s) => `<div class="miniqr" id="miniqr"></div>${s.image ? `<img class="ph pollimg" src="${s.image}" alt="">` : ""}${K(s.kicker ? s : { kicker: "تصويت" })}<div class="q">${s.question}</div>
                 <div class="bars">${s.options.map((o, i) => `<div class="bar" id="b${i}"><div>${LS.esc(o)}</div><div class="track"><div class="fill" id="f${i}"></div></div><div class="num" id="n${i}">٠</div></div>`).join("")}</div>
                 <div class="total" id="tot"></div>${s.answer != null ? `<div class="reveal" id="reveal"></div>` : ""}`,
   // ===== Phase 3 =====
@@ -140,6 +151,23 @@ const R = {
   hero: (s) => `<div class="lay-hero"><div>${HEAD(s)}${B(s)}</div>
       <div class="hero-side"><div class="hero-niche"><div class="big">${s.big}</div>${s.bigSub ? `<div class="bigsub">${s.bigSub}</div>` : ""}</div>
       ${s.verse ? `<blockquote class="verse">«${s.verse}»</blockquote>${s.ref ? `<div class="ref">${s.ref}</div>` : ""}` : ""}</div></div>`,
+  // ===== Phase 4 (staff deck) =====
+  // Cinema: full-bleed photo with a slow Ken Burns drift toward s.focus ("x% y%"), a papyrus caption card, and call-outs
+  // s.callouts = [{text, x, y}] in stage % (shown one after another); s.side = "left" puts the card on the left
+  cinema: (s) => `<div class="cine"><div class="kb" style="background-image:url('${s.image}');background-position:${s.pos || "center"};--fo:${s.focus || "50% 50%"};--z:${s.zoom || 1.12}"></div>
+      <div class="cine-card${s.side === "left" ? " l" : ""}">${K(s)}<div class="title">${s.title}</div>${B(s)}${s.credit ? `<div class="credit">${s.credit}</div>` : ""}</div>
+      ${(s.callouts || []).map((c, i) => `<div class="co-pin" style="left:${c.x}%;top:${c.y}%;--i:${i}"><span>${c.text}</span></div>`).join("")}</div>`,
+  // Trio: 2–3 framed pictures side by side, each with a title and a line; an item may hold big text instead of a picture
+  trio: (s) => `<div class="lay-trio">${HEAD(s)}<div class="trio n${s.items.length}">${s.items.map((it, i) => `<figure style="--i:${i}">
+        ${it.img ? `<div class="tf"><img src="${it.img}" alt=""${it.pos ? ` style="object-position:${it.pos}"` : ""}></div>` : `<div class="tf tx">${it.text}</div>`}
+        <figcaption><b>${it.title}</b>${it.sub ? `<span>${it.sub}</span>` : ""}</figcaption></figure>`).join("")}</div>
+      ${s.note ? `<div class="trio-note">${s.note}</div>` : ""}</div>`,
+  // Chain: a word travelling through languages, linked by arrows
+  chain: (s) => `<div class="lay-chain">${HEAD(s)}<div class="chain">${s.items.map((it, i) => `${i ? `<i class="arw" style="--i:${i}">←</i>` : ""}<div class="lk" style="--i:${i}">
+        <div class="lang">${it.lang}</div><div class="big"${it.dir ? ` dir="${it.dir}"` : ""}>${it.big}</div>${it.sub ? `<div class="sub">${it.sub}</div>` : ""}</div>`).join("")}</div>
+      ${s.note ? `<div class="chain-note">${s.note}</div>` : ""}</div>`,
+  // Staff: the five staff shapes as one strip; s.on = index to light (or -1 for all); with title + body
+  staff: (s) => `<div class="lay-staff"><div class="st-head">${HEAD(s)}${B(s)}</div>${STRIP(s.on ?? -1, true)}</div>`,
 };
 
 const mini = (label) => { const m = document.getElementById("miniqr"); if (!m) return; qr(m, 120); m.insertAdjacentHTML("beforeend", `<span>${label}</span>`); };
@@ -251,9 +279,10 @@ function show(i) {
   const auto = s.type === "content" && !s.image && Array.isArray(deck.elements) && deck.elements.length ? deck.elements[nth % deck.elements.length] : "";
   const el = s.el === false ? "" : (s.el || auto);
   // .pgn: small logo icon + slide number (themes hide it on cover/section/end)
+  const badge = s.strip != null ? `<div class="badge">${STRIP(s.strip)}</div>` : "";
   const pgn = deck.icon ? `<div class="pgn"><img src="${deck.icon}" alt=""><b>${LS.ar(i + 1)}</b></div>` : "";
-  root.innerHTML = `<div class="slide" data-type="${s.type}${s.type === "content" && s.image ? "-img" : ""}"${el ? ` data-el="${LS.esc(el)}" style="--el:url('/themes/${deck.theme}/el/${LS.esc(el)}.svg')"` : ""}>${(R[s.type] || R.content)(s)}</div>
-    ${pgn}<div class="meta"><span>${LS.esc(deck.footer || "")}</span><span>${LS.ar(i + 1)} / ${LS.ar(deck.slides.length)}</span></div>`;
+  root.innerHTML = `<div class="slide" data-type="${s.type}${s.type === "content" && s.image ? "-img" : ""}"${s.image && s.type === "poll" ? " data-img" : ""}${el ? ` data-el="${LS.esc(el)}" style="--el:url('/themes/${deck.theme}/el/${LS.esc(el)}.svg')"` : ""}>${(R[s.type] || R.content)(s)}</div>
+    ${badge}${pgn}<div class="meta"><span>${LS.esc(deck.footer || "")}</span><span>${LS.ar(i + 1)} / ${LS.ar(deck.slides.length)}</span></div>`;
   document.getElementById("tt").classList.toggle("cover", s.type === "title");
   after[s.type] && after[s.type](s);
   requestAnimationFrame(() => requestAnimationFrame(() => root.querySelector(".slide").classList.add("on")));
@@ -285,6 +314,16 @@ function show(i) {
       if (s.type === "poll" && s.id === slideId) refreshPoll(s);
       else if (s.type === "compare" ? s.from.includes(slideId) : (slideId === s.id || slideId.startsWith(s.id + ":"))) refresh(s); },
   });
+  // laser pointer from the presenter phone (only when this screen was opened with the key)
+  const ch = await LS.laser();
+  if (ch) {
+    const dot = document.getElementById("laser"); let hideT;
+    ch.on("broadcast", { event: "p" }, ({ payload: p }) => {
+      if (!p || p.off) { dot.classList.remove("on"); return; }
+      dot.style.left = (p.x * 1600) + "px"; dot.style.top = (p.y * 900) + "px"; dot.classList.add("on");
+      clearTimeout(hideT); hideT = setTimeout(() => dot.classList.remove("on"), 5000);
+    }).subscribe();
+  }
   // Keyboard control only if presenter key is in the URL
   if (LS.key) {
     document.getElementById("hint").textContent = "← → to navigate · F fullscreen";

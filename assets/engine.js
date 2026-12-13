@@ -107,6 +107,16 @@ const LS = (() => {
       .subscribe();
   };
 
+
+  // ---- laser pointer: presenter phone -> screen, over a realtime broadcast channel named from a hash of the presenter key
+  // (the audience has no key, so it cannot join or drive the channel)
+  const laser = async () => {
+    if (!key) return null;
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(session + ":" + key));
+    const h = [...new Uint8Array(buf)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+    return db.channel(`laser-${session}-${h}`, { config: { broadcast: { self: false } } });
+  };
+
   // ---- helpers
   const ar = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -124,5 +134,5 @@ const LS = (() => {
     .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة$/g, "ه").slice(0, 30);
 
   return { db, session, key, participant, registerDeck, getDeck, loadDeck, getState, setSlide, resetSlide,
-           submit, getResponses, getResponsesLike, getMod, moderate, getPins, setPins, timerNow, timerCtl, watchTimer, clock, subscribe, ar, esc, joinUrl, tally, rid, norm };
+           submit, getResponses, getResponsesLike, getMod, moderate, getPins, setPins, timerNow, timerCtl, watchTimer, clock, subscribe, laser, ar, esc, joinUrl, tally, rid, norm };
 })();
