@@ -368,3 +368,19 @@ body.theme-cota{
 
 /* no corner knot ornaments anywhere (removed Dec 2026 at Samuel's request) */
 .theme-cota .slide::before,.theme-cota .slide::after{content:none!important}
+
+/* cover, layout "side": cut-out statue on the left, logo + title on the right */
+.theme-cota .side-cut{position:absolute;left:250px;bottom:30px;height:700px;width:auto;z-index:1;filter:drop-shadow(0 24px 30px rgba(50,30,15,.35))}
+.theme-cota .slide[data-type="title"] .cover.side{left:auto;right:110px;width:900px;top:50%;transform:translateY(-50%)}
+.theme-cota .slide[data-type="title"] .cover.side .title.xl{font-size:118px}
+.theme-cota .cover.side .subtitle{font-size:38px;line-height:1.5}
+.theme-cota .slide.on .side-cut{animation:cota-in 1s ease-out .2s both}
+/* call-outs follow the remote's "hide numbers" switch */
+body.no-pins .theme-cota .co-pin,body.theme-cota.no-pins .co-pin{display:none}
+/* before/after: fits the stage with the participant count */
+.theme-cota .slide[data-type="compare"]{padding-top:80px}
+.theme-cota .slide[data-type="compare"] .q{font-size:58px}
+.theme-cota .slide[data-type="compare"] .cmp{gap:12px;margin-top:16px}
+.theme-cota .slide[data-type="compare"] .cr{gap:6px 24px}
+.theme-cota .slide[data-type="compare"] .ct{height:22px}
+.theme-cota .slide[data-type="compare"] .total{margin-top:16px}

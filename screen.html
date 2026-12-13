@@ -51,6 +51,9 @@ const R = {
   title: (s) => {
     const logo = s.logo !== false && deck.logo ? `<img class="logo" src="${deck.logo}${deck.logo.endsWith(".svg") ? "?t=" + Date.now() : ""}" alt="">` : "";
     const hd = s.header ? `<div class="hd">${s.header.map((h) => `<span>${h}</span>`).join("")}</div>` : "";
+    // layout "side": a cut-out picture (transparent PNG/WebP) stands on one side, logo + title on the other
+    if (s.layout === "side") return `${hd}<img class="side-cut" src="${s.image}" alt=""><div class="cover side">${logo}${K(s)}<div class="title xl">${s.title}</div>
+      ${s.subtitle ? `<div class="subtitle">${s.subtitle}</div>` : ""}</div><div class="braid"></div>`;
     return `${hd}<div class="cover">${logo}${K(s)}<div class="title xl">${s.title}</div>${s.subtitle ? `<div class="subtitle">${s.subtitle}</div>` : ""}</div>
       ${IMG(s.image, "rise", s)}<div class="braid"></div>`;
   },

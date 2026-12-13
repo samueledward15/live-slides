@@ -43,7 +43,7 @@ function render() {
   $("notes").textContent = (s.sec ? `⏱ ${LS.ar(s.sec)} ث · ` : "") + (s.notes || "");
   $("reset").hidden = !["poll", "cloud", "tap", "scale", "qa", "compare", "ab"].includes(s.type);
   $("reset").textContent = s.type === "qa" ? "امسح كل الأسئلة" : s.type === "compare" ? "صفّر التصويتين (قبل وبعد)" : "صفّر نتايج الشريحة دي";
-  $("pins").hidden = s.type !== "object";
+  $("pins").hidden = !["object", "cinema"].includes(s.type);
   modPanel();
   $("list").innerHTML = deck.slides.map((x, i) => `<button class="${i === cur ? "cur" : ""}" data-i="${i}">${LS.ar(i + 1)}. ${LS.esc(label(x))}</button>`).join("");
   $("list").querySelectorAll("button").forEach((b) => b.onclick = () => go(+b.dataset.i));
