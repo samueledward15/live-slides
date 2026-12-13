@@ -365,3 +365,6 @@ body.theme-cota{
 .theme-cota .abm b{font:700 36px var(--font-display);color:var(--wine)}
 .theme-cota .abc.right{box-shadow:0 0 0 4px var(--success),var(--photo-shadow)}
 .theme-cota .reveal.on{margin-top:24px;font:400 28px/1.6 var(--font-text);color:var(--ink-body);background:rgba(251,246,234,.9);padding:16px 26px;border-right:6px solid var(--crimson)}
+
+/* no corner knot ornaments anywhere (removed Dec 2026 at Samuel's request) */
+.theme-cota .slide::before,.theme-cota .slide::after{content:none!important}
