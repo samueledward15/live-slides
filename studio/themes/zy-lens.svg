@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 146 146" width="584" height="584" role="img" aria-labelledby="t d">
+<title id="t">Z-Youtubian lens: scan loop (2.4s)</title>
+<desc id="d">The detective's magnifying glass. Layers: shadow, handle, collar, rim, glass, glint. Pivot = lens centre (47 47); handle pivot = collar. #zy-lens-window is the glass circle, ready to use as a clip or mask for reveals and the lens-wipe transition.</desc>
+<defs><clipPath id="zy-lens-window"><circle cx="47" cy="47" r="21"/></clipPath></defs>
+<style>#zy-lens{animation:zy-scan 2.4s linear infinite both}#zy-lens-glint{animation:zy-lglint 2.4s linear infinite both}@keyframes zy-scan{0.00%{transform:translate(0,0) rotate(0deg);animation-timing-function:cubic-bezier(.45,0,.55,1);}25.00%{transform:translate(-9px,-4px) rotate(-6deg);animation-timing-function:cubic-bezier(.45,0,.55,1);}50.00%{transform:translate(0,2px) rotate(0deg);animation-timing-function:cubic-bezier(.45,0,.55,1);}75.00%{transform:translate(9px,-4px) rotate(6deg);animation-timing-function:cubic-bezier(.45,0,.55,1);}100.00%{transform:translate(0,0) rotate(0deg);}}@keyframes zy-lglint{0.00%{opacity:1;}45.83%{opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1);}50.00%{opacity:.15;animation-timing-function:cubic-bezier(.45,0,.55,1);}56.25%{opacity:1;}100.00%{opacity:1;}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><g id="zy-lens" data-pivot="47 47" style="transform-origin:47px 47px">
+<g id="zy-lens-shadow" fill="#2E0E07"><path d="M77 82L106 111" stroke="#2E0E07" stroke-width="24" stroke-linecap="round"/><circle cx="47" cy="52" r="37"/></g>
+<g id="zy-lens-handle" fill="none" stroke-linecap="round"><path d="M77 77L106 106" stroke="#2E0E07" stroke-width="24"/><path d="M77 77L106 106" stroke="#5A3829" stroke-width="13"/><path d="M92 92L102 102" stroke="#7A4E38" stroke-width="5"/></g>
+<rect id="zy-lens-collar" x="64" y="72" width="28" height="13" rx="4" transform="rotate(-45 78 78.5)" fill="#F5B731" stroke="#2E0E07" stroke-width="5"/>
+<circle id="zy-lens-rim" cx="47" cy="47" r="34" fill="#F5B731" stroke="#2E0E07" stroke-width="6"/>
+<circle id="zy-lens-glass" cx="47" cy="47" r="21" fill="#F1DCC4" stroke="#2E0E07" stroke-width="5"/>
+<g id="zy-lens-glint" fill="#FFF"><path d="M36 43a12 12 0 0 1 8-9" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="57" r="2.4"/></g>
+</g></svg>

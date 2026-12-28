@@ -1,8 +1,59 @@
 {
   "cleanUrls": true,
-  "redirects": [{ "source": "/", "destination": "/join?s=square", "permanent": false }],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/join?s=square",
+      "permanent": false
+    }
+  ],
   "headers": [
-    { "source": "/control", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/decks/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/studio/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/control",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/decks/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/j",
+      "destination": "/studio/go"
+    },
+    {
+      "source": "/j/:code",
+      "destination": "/studio/go"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/ping",
+      "schedule": "17 4 * * *"
+    }
   ]
 }
