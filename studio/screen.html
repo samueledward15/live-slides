@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>شاشة العرض</title>
 <link rel="stylesheet" id="fonts" crossorigin><link rel="stylesheet" href="/studio/stage.css"><link rel="stylesheet" href="/studio/show.css"><style>body{margin:0;background:#000;color:#fff;font:500 20px/1.6 "Tajawal",system-ui,sans-serif}#m{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px}</style></head><body><div id="m">بيفتح العرض…</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/studio/lib/qrcode.min.js"></script><script src="/studio/lib/supabase.js"></script>
 <script src="/studio/config.js"></script><script src="/studio/slides.js"></script><script src="/studio/link.js"></script><script src="/studio/show.js"></script>
 <script>{ document.getElementById("fonts").href = FONTS; const h = readHash(), m = document.getElementById("m");
 if (!h) m.textContent = "افتح الشاشة من اللينك اللي في الـ editor."; else new Host(h.a, h.b).open().then(async (host) => { await document.fonts.ready; m.remove(); present(host); }).catch(() => { m.textContent = "اللينك ده مش شغال. ابدأ العرض من جديد من الـ editor."; }); }</script></body></html>
